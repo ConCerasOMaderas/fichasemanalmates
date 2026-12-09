@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ficha semanal de matemáticas</title>
-<meta name="claude:search" content="Generador de fichas semanales de matemáticas para 2.º de Primaria, en A4 vertical a doble cara: por delante, un renglón por día de lunes a viernes con cuatro sumas y restas para colocar en vertical y una gráfica de aciertos; por detrás, una tarea distinta cada día (números con letras en pauta, valor posicional, series, horas, dinero, geometría, medida, redondeo con la montaña), un problema los jueves, un reto los viernes y una autoevaluación con caritas. Se descarga en PDF con solucionario. Es como un cuadernillo o worksheet semanal.">
+<meta name="claude:search" content="Generador de fichas semanales de matemáticas para 2.º de Primaria, en A4 vertical a doble cara: por delante, un renglón por día de lunes a viernes con cuatro sumas y restas para colocar en vertical y una corrección en familia; por detrás, una tarea distinta cada día (números con letras en pauta, valor posicional, series, horas, dinero, geometría, medida, redondeo con la montaña), un problema los jueves, un reto los viernes y una autoevaluación con caritas. Se descarga en PDF con solucionario. Es como un cuadernillo o worksheet semanal.">
+<meta name="author" content="Elena Velasco Fernández de Bobadilla (Con Ceras o Maderas)">
+<meta name="license" content="CC BY-NC-SA 4.0">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -117,7 +120,16 @@ select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offs
         <label><input type="radio" name="bmax" value="999" checked><span>999</span></label>
       </div></div>
       <div class="opt"><b>Tablas</b><div class="seg sm" id="tabs"></div></div>
-      <p class="hint">Los enunciados se pueden cambiar tocándolos en la hoja. Si cambias los números de un problema, la solución no se actualiza.</p>
+      <div class="opt"><b>Dobles con</b><div class="seg">
+        <label><input type="radio" name="dm" value="m" checked><span>Mitad</span></label>
+        <label><input type="radio" name="dm" value="t"><span>Triple</span></label>
+      </div></div>
+      <div class="opt"><b>En dobles</b><div class="seg">
+        <label><input type="radio" name="dn" value="99" checked><span>Hasta 99</span></label>
+        <label><input type="radio" name="dn" value="red"><span>Redondos</span></label>
+      </div></div>
+      <div class="opt"><b>Ordinales</b><div style="display:flex;align-items:center;gap:8px;font-weight:600">del <select id="o-a" style="width:auto" aria-label="Ordinal desde"></select> al <select id="o-b" style="width:auto" aria-label="Ordinal hasta"></select></div></div>
+      <p class="hint">En dobles puedes tocar cualquier número de la hoja y escribir el tuyo; la solución se actualiza sola. Los enunciados se pueden cambiar tocándolos en la hoja. Si cambias los números de un problema, la operación y la solución se actualizan solas.</p>
     </div>
   </div>
 
@@ -145,7 +157,7 @@ select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offs
 .sheet.cap{box-shadow:none;border-radius:0}
 .head{display:grid;grid-template-columns:auto 1fr 26mm;grid-template-rows:auto auto;column-gap:4mm;row-gap:1.5mm;align-items:end;flex:none}
 .head h2{font-family:Andika,sans-serif;font-weight:700;font-size:17pt;white-space:nowrap;grid-row:1;grid-column:1;color:#1b1a17}
-.head .tag{grid-row:2;grid-column:1}.head .fw{grid-row:2;grid-column:2/4}
+.head .tag{grid-row:2;grid-column:1}.head.hb{grid-template-columns:auto 1fr;grid-template-rows:auto;align-items:center}.head.hb .tag{grid-row:1;grid-column:2}.head .fw{grid-row:2;grid-column:2/4}
 .fld{display:flex;align-items:flex-end;gap:2mm;font-size:12pt}
 .fld i{font-style:normal;white-space:nowrap}
 .fld u{flex:1;border-bottom:.4mm solid #1b1a17;height:6mm;text-decoration:none;font-size:11.5pt;padding-left:2mm;white-space:nowrap;overflow:hidden;line-height:6mm}
@@ -184,6 +196,17 @@ select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offs
 .bars .x{font:700 11pt Andika,sans-serif;text-align:center;color:var(--c)}
 .tot{font-size:12pt}
 .tot u{display:inline-block;width:14mm;border-bottom:.4mm solid #1b1a17;text-decoration:none}
+#grid .drow{grid-template-columns:13mm minmax(0,1fr)}
+#grid .dl,#bgrid .dl{position:relative;gap:2.5mm}
+#grid .dl .rg,#bgrid .dl .rg{position:absolute;top:1.2mm;left:50%;transform:translateX(-50%)}
+.dl .ck1{width:7.5mm;height:7.5mm;border:.35mm solid var(--c);border-radius:50%;background:#fff;flex:none}
+.dl .ck{display:grid;grid-template-columns:repeat(2,5.4mm);gap:.9mm}
+.dl .ck span{width:5.4mm;height:5.4mm;font-size:7.5pt!important;border:.3mm solid var(--c);border-radius:50%;background:#fff;font-size:6pt;color:#b3aa9c;display:grid;place-items:center;line-height:1}
+.dl .ck.mny{grid-template-columns:repeat(2,4.4mm);gap:.7mm}
+.dl .ck.mny span{width:4.4mm;height:4.4mm;font-size:6.5pt!important}
+.frow{flex:none;border:.6mm solid #1b1a17;border-radius:3.5mm;display:flex;align-items:center;gap:6mm;padding:2mm 5mm;font-size:11pt;line-height:1.3}
+.frow>div:first-child{flex:1}
+.frow>div:last-child{display:flex;flex-direction:column;gap:1.5mm;flex:none}
 .foot{display:flex;justify-content:flex-end;font-size:8pt;color:#9a9284;flex:none}
 </style>
 <div class="sheets">
@@ -199,14 +222,14 @@ select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offs
         <div class="fld fw"><i>Semana:</i><u class="wk"></u></div>
       </div>
       <div class="rows" id="grid"></div>
-      <div class="foot">Con Ceras o Maderas · @con_ceras_o_maderas</div>
+      <div class="foot">Elena Velasco Fernández de Bobadilla · Con Ceras o Maderas · @con_ceras_o_maderas · CC BY-NC-SA 4.0</div>
     </div>
   </div>
 </section>
 
 <style>
-.bk{padding:1.3mm 3mm;display:flex;flex-direction:column;gap:1mm;font-size:12pt;line-height:1.25;overflow:hidden}
-.en{font-weight:700;font-size:11pt;outline:none;border-radius:1mm}
+.bk{padding:1.3mm 3mm;display:flex;flex-direction:column;gap:1mm;font-size:12.5pt;line-height:1.25;overflow:hidden}
+.en{font-weight:700;font-size:12pt;outline:none;border-radius:1mm}
 .en:empty::before{content:'Toca aquí y escribe la tarea';color:#b3aa9c;font-weight:400}
 .cap .en:empty::before{content:none}
 .en:focus{background:#fff6d6}
@@ -215,6 +238,7 @@ select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offs
 .ln{display:inline-block;border-bottom:.3mm solid #8d8577;min-width:20mm;min-height:9mm;text-align:center;padding:0 1mm;line-height:9mm;vertical-align:bottom}
 .ln .z{font-size:11pt}
 .bx2{display:inline-grid;place-items:center;min-width:13mm;height:10mm;border:.3mm solid #8d8577;border-radius:1.4mm;padding:0 1mm;vertical-align:middle;line-height:1;font-size:13pt;flex:none}
+.bx2.lg{min-width:18mm}
 .bx2.sm{min-width:10mm;height:8.5mm;font-size:12pt}
 .z{visibility:hidden;color:#d8452b;font-weight:700}
 .show-sol .z{visibility:visible}
@@ -229,6 +253,9 @@ select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offs
 .tv .nb{border:0;width:15mm;text-align:left}
 .tv th.e{border:0}
 .tv th.w{width:17mm;text-align:left;padding-left:1mm}
+.tv.dm td{width:13mm;height:11mm;font-size:14pt}
+.tv.dm th.w{width:18mm;height:11mm;font-size:11pt}
+.tv td[contenteditable]{outline:none}.tv td[contenteditable]:focus{background:#fff6d6}
 .sr{display:flex;gap:2mm;align-items:center}
 .sc{width:15mm;height:10.5mm;border:.3mm solid #8d8577;border-radius:1.4mm;display:grid;place-items:center;font-size:13pt;flex:none}
 .rule{font-size:11pt;font-weight:700;background:var(--t);border:.3mm solid var(--c);border-radius:2mm;padding:.5mm 2mm;white-space:nowrap}
@@ -254,11 +281,13 @@ select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offs
 .pa{display:flex;align-items:stretch;flex:none}
 .pa .ic{display:flex;flex-direction:column;width:5mm;margin-right:.8mm}
 .pa .ic svg{width:5mm;height:4mm;display:block}
-.pa .bd{flex:1;position:relative;border-top:.25mm solid #9fc3e6;border-bottom:.25mm solid #7fc1b0}
-.pa .b1{height:4mm;background:#eef6fd;border-bottom:.3mm solid #8d8577}
-.pa .b2{height:4mm;border-bottom:.45mm solid #1b1a17}
-.pa .b3{height:4mm;background:#ecf7f3}
-.pa .z{position:absolute;left:3mm;top:4.2mm;font-size:11pt;line-height:4mm;font-weight:700}
+.pa .bd{flex:1;position:relative;border-top:.3mm solid #3a3733;border-bottom:.3mm solid #3a3733}
+.pa .b1,.pa .b2,.pa .b3{height:4mm;display:flex;align-items:center;padding-left:.4mm;background:#fff}
+.pa .b1{border-bottom:.3mm dashed #3a3733}
+.pa .b2{border-bottom:.5mm solid #1b1a17}
+.pa .bd svg{width:4.6mm!important;height:3.5mm!important}
+.pa .z{position:absolute;left:7mm;top:4.2mm;font-size:11pt;line-height:4mm;font-weight:700}
+.ps .pa .z{font-size:9.5pt}
 /* montaña del redondeo */
 .mts{display:flex;gap:6mm;justify-content:space-around}
 .mt{display:grid;grid-template-columns:19mm 44mm 19mm;column-gap:1mm;row-gap:1mm;align-items:end}
@@ -268,25 +297,23 @@ select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offs
 .mt .dk div i{display:inline-block;width:8mm;border-bottom:.4mm solid #1b1a17;font-style:normal;text-align:center;margin-right:.5mm;font-size:13pt;line-height:1.1}
 .mt .nm{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:3mm;font-size:11pt}
 .mt .nm b{display:inline-grid;place-items:center;border:.5mm solid #8bc34a;background:#eef8df;border-radius:2mm;min-width:16mm;height:9mm;font-size:14pt}
-.aerow{flex:none;height:27mm;border:.6mm solid #1b1a17;border-radius:3.5mm;display:grid;grid-template-columns:auto 1fr;gap:8mm;align-items:center;padding:2mm 6mm}
-.aerow h3{margin:0 0 1mm;font:700 12pt Andika,sans-serif}
-.faces{display:flex;gap:5mm}
-.faces>div{display:flex;flex-direction:column;align-items:center;font-size:8.5pt;gap:.5mm}
+.aerow{flex:none;height:auto;min-height:0;border:.6mm solid #1b1a17;border-radius:3.5mm;display:grid;grid-template-columns:auto 1fr;gap:7mm;align-items:center;padding:1.2mm 5mm 1.5mm}
+.aerow>div:first-child{display:flex;align-items:center;gap:4mm}
+.aerow h3{margin:0;font:700 11pt Andika,sans-serif;line-height:1.15;max-width:34mm}
+.faces{display:flex;gap:4mm}
+.faces>div{display:flex;flex-direction:column;align-items:center;font-size:7.5pt;gap:.3mm;line-height:1.1}
 </style>
 <section>
   <h2>Cara 2 · tareas</h2>
   <div class="fit">
     <div class="sheet" id="bsheet">
-      <div class="head">
+      <div class="head hb">
         <h2>Tareas de la semana</h2>
-        <div class="fld"><i>Nombre:</i><u></u></div>
-        <div class="fld"><i>Nº:</i><u></u></div>
         <span class="tag">Soluciones</span>
-        <div class="fld fw"><i>Semana:</i><u class="wk"></u></div>
       </div>
       <div class="rows" id="bgrid"></div>
       <div class="aerow" id="auto"></div>
-      <div class="foot">Con Ceras o Maderas · @con_ceras_o_maderas</div>
+      <div class="foot">Elena Velasco Fernández de Bobadilla · Con Ceras o Maderas · @con_ceras_o_maderas · CC BY-NC-SA 4.0</div>
     </div>
   </div>
 </section>
@@ -306,7 +333,7 @@ footer.pg a{color:inherit}
 }
 </style>
 <footer class="pg noprint">
-  <span>Recurso gratuito de Con Ceras o Maderas.</span>
+  <span>© 2026 Elena Velasco Fernández de Bobadilla · <a href="https://www.instagram.com/con_ceras_o_maderas/">Con Ceras o Maderas</a> · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></span>
   <a href="https://hits.sh/concerasomaderas.github.io/ficha-calculo-semanal/"><img alt="" onerror="this.parentNode.style.display='none'" src="https://hits.sh/concerasomaderas.github.io/ficha-calculo-semanal.svg?label=visitas&color=d8452b"></a>
 </footer>
 
@@ -380,13 +407,14 @@ function cq(o){
 }
 function dayRow(d,i){
   const [n,l,c,t]=DAYS[i];
-  return `<div class="drow" style="--c:${c};--t:${t}"><div class="dl"><b>${l}</b><button class="rg" data-d="${i}" aria-label="Cambiar las cuentas del ${n.toLowerCase()}">↻</button></div><div class="ops">`+
+  return `<div class="drow" style="--c:${c};--t:${t}"><div class="dl"><b>${l}</b><button class="rg" data-d="${i}" aria-label="Cambiar las cuentas del ${n.toLowerCase()}">↻</button><div class="ck"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><div class="ops">`+
     d.map((o,j)=>`<div class="op${o.n.length===3?' three':''}"><div class="ex"><em>${j+1}</em>${o.n.join(o.t==='suma'?' + ':' − ')} =</div>${cq(o)}</div>`).join('')+'</div></div>';
 }
 function chartRow(){
   let h='';
   for(let r=4;r>=1;r--){h+=`<div class="y">${r}</div>`;DAYS.forEach(d=>{h+=`<div class="cell${r===4?' top':''}${r===1?' bot':''}" style="--c:${d[2]}"></div>`})}
   h+='<div class="y">0</div>'+DAYS.map(d=>`<div class="x" style="--c:${d[2]}">${d[1]}</div>`).join('');
+  return `<div class="frow"><div><b>Corregimos en familia.</b><br>Marca ✓ en el circulito de cada cuenta que esté bien (al lado de cada día).</div><div><span class="tot">Esta semana: <u></u> de 20</span><span class="tot">Firma: <u style="width:38mm"></u></span></div></div>`;
   return `<div class="crow"><div><h3>Mis aciertos</h3><p>Colorea un cuadrito por cada cuenta que tengas bien.</p><p class="tot">Esta semana: <u></u> de 20</p></div><div class="bars">${h}</div></div>`;
 }
 function render(){$('#grid').innerHTML=week.map(dayRow).join('')+chartRow();fit()}
@@ -396,7 +424,8 @@ const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve
 const TE=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
 const CE=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
 function W(n){if(n<30)return U[n];if(n<100){const t=Math.floor(n/10),u=n%10;return TE[t]+(u?' y '+U[u]:'')}if(n===100)return'cien';const h=Math.floor(n/100),r=n%100;return CE[h]+(r?' '+W(r):'')}
-const ORD=['','primero','segundo','tercero','cuarto','quinto','sexto','séptimo','octavo','noveno','décimo'];
+const ORD=['','primero','segundo','tercero','cuarto','quinto','sexto','séptimo','octavo','noveno','décimo','undécimo','duodécimo','decimotercero','decimocuarto','decimoquinto','decimosexto','decimoséptimo','decimoctavo','decimonoveno','vigésimo'];for(let k=1;k<=9;k++)ORD[20+k]='vigésimo '+ORD[k];ORD[30]='trigésimo';
+const ordR=()=>{let a=+(document.getElementById('o-a')?.value||1),b=+(document.getElementById('o-b')?.value||10);if(a>b)[a,b]=[b,a];if(b-a<2){b=Math.min(30,a+2);a=b-2}return[a,b]};
 const INK='#1b1a17',RED='#d8452b';
 const z=s=>`<span class="z">${s}</span>`;
 const ln=(s,w)=>`<span class="ln" style="min-width:${w||22}mm">${s!=null?z(s):''}</span>`;
@@ -405,10 +434,10 @@ const en=t=>`<div class="en" contenteditable="true" spellcheck="false">${t}</div
 const ch=(t,ok)=>`<span class="ch${ok?' ok':''}">${t}</span>`;
 const SV=(vb,w,h,inner)=>`<svg viewBox="${vb}" style="width:${w}mm;height:${h}mm;display:block;flex:none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const IC={
- b:SV('0 0 20 16',5,4,`<path d="M3 10 Q6 4 12 6 L17 5 L14 8 Q13 13 7 13 Q3 13 3 10Z" fill="#7fb3e0" stroke="${INK}" stroke-width=".8"/><path d="M7 9 L11 4 L12 9Z" fill="#fff" stroke="${INK}" stroke-width=".6"/><circle cx="13.5" cy="7" r=".8" fill="${INK}"/>`),
+ b:SV('0 0 20 16',5,4,`<path d="M1.5 5.5 Q5.5 2.5 10 10 Q14.5 2.5 18.5 5.5" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`),
  n:SV('0 0 20 16',5,4,`<circle cx="10" cy="3.5" r="2.6" fill="#f6c89f" stroke="${INK}" stroke-width=".7"/><circle cx="11.3" cy="3.2" r=".5" fill="${INK}"/><path d="M10 6 L10 11 M10 7.5 L13.5 9.5 M10 7.5 L6.5 9 M10 11 L13 15 M10 11 L7.5 15" stroke="${INK}" stroke-width="1.2" stroke-linecap="round" fill="none"/>`),
- p:SV('0 0 20 16',5,4,`<path d="M4 8 Q9 2 15 8 Q9 14 4 8Z" fill="#f0a35c" stroke="${INK}" stroke-width=".7"/><path d="M4 8 L1 5 L1 11Z" fill="#f0a35c" stroke="${INK}" stroke-width=".7"/><circle cx="12" cy="7" r=".8" fill="${INK}"/>`)};
-const pauta=(w,sol)=>`<div class="pa" style="width:${w}mm"><div class="ic">${IC.b}${IC.n}${IC.p}</div><div class="bd"><div class="b1"></div><div class="b2"></div><div class="b3"></div>${sol!=null?z(sol):''}</div></div>`;
+ p:SV('0 0 20 16',5,4,`<path d="M4 8 Q9 2 15 8 Q9 14 4 8Z" fill="#fbdcbc" stroke="${INK}" stroke-width="1"/><path d="M4 8 L1 5 L1 11Z" fill="#fbdcbc" stroke="${INK}" stroke-width="1"/><circle cx="12" cy="7" r=".8" fill="${INK}"/>`)};
+const pauta=(w,sol)=>`<div class="pa" style="width:${w}mm"><div class="bd"><div class="b1">${IC.b}</div><div class="b2">${IC.n}</div><div class="b3">${IC.p}</div>${sol!=null?z(sol):''}</div></div>`;
 const X=()=>({max:+opt('bmax'),tab:[...document.querySelectorAll('input[name=tab]:checked')].map(e=>+e.value)});
 const nn=c=>c.max===99?R(10,99):R(100,999);
 function nz(c){for(;;){const n=nn(c),s=String(n);if(!s.includes('0')&&new Set(s).size===s.length)return n}}
@@ -425,10 +454,10 @@ function clock(h,m,mode){
 }
 function hora(h,m){const H=n=>n===1?'la una':'las '+W(n);
   if(m===0)return H(h)+' en punto';if(m===30)return H(h)+' y media';if(m===15)return H(h)+' y cuarto';return H(h%12+1)+' menos cuarto'}
-function poly(n,kind){let p;
+function poly(n,kind,sz){let p;sz=sz||15;
   if(kind==='rect')p='6,28 94,28 94,72 6,72';else if(kind==='sq')p='16,16 84,16 84,84 16,84';
   else p=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return(50+44*Math.cos(a)).toFixed(1)+','+(54+44*Math.sin(a)).toFixed(1)}).join(' ');
-  return SV('0 0 100 100',15,15,`<polygon points="${p}" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`)}
+  return SV('0 0 100 100',sz,sz,`<polygon points="${p}" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`)}
 function tally(n){let s='',x=1;for(let g=0;g<Math.ceil(n/5);g++){const k=Math.min(5,n-g*5);
   for(let i=0;i<Math.min(k,4);i++)s+=`<line x1="${x+i*3}" y1="1" x2="${x+i*3}" y2="11" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`;
   if(k===5)s+=`<line x1="${x-1.5}" y1="9" x2="${x+10.5}" y2="3" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`;x+=17}
@@ -457,30 +486,32 @@ const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','se
 
 const ACT={
 letras:{n:'Números con letras',g(c){const ns=uniq(()=>nn(c),2);
-  return en('Escribe con letras.')+ns.map(n=>`<div class="rw" style="gap:4mm;min-height:15mm"><b class="nb" style="min-width:13mm">${n}</b>${pauta(150,W(n))}</div>`).join('')}},
+  return en('Escribe con letras.')+`<div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:4mm">`+ns.map(n=>`<div class="rw" style="gap:4mm;min-height:15mm"><b class="nb" style="min-width:13mm">${n}</b>${pauta(150,W(n))}</div>`).join('')+'</div>'}},
 valor:{n:'Valor posicional (C, D, U)',g(c){const P=c.max===99?['D','U']:['C','D','U'],ns=uniq(()=>nz(c),5);
   return `<div class="cols"><div>${en('Coloca cada cifra.')}<table class="tv"><tr><th class="e"></th>${P.map(p=>`<th>${p}</th>`).join('')}</tr>${ns.slice(0,3).map(n=>`<tr><td class="nb">${n}</td>${[...String(n)].map(d=>`<td>${z(d)}</td>`).join('')}</tr>`).join('')}</table></div>`+
   `<div style="flex:1">${en('¿Cuánto vale la cifra marcada?')}${ns.slice(3).map(n=>{const s=String(n),i=R(0,s.length-1),d=s[i];return `<div class="rw">En <b>${n}</b>, el <b>${d}</b> vale ${ln(+d*10**(s.length-1-i),20)} unidades.</div>`}).join('')}</div></div>`}},
 desc:{n:'Descomposición de números',g(c){const a=uniq(()=>nz(c),5),P=c.max===99?['D','U']:['C','D','U'];
-  return `<div class="cols"><div>${en('Descompón.')}${a.slice(0,2).map(n=>`<div class="rw"><b class="nb">${n}</b> = ${parts(n).map(p=>bx(p)).join(' + ')}</div>`).join('')}</div>`+
-  `<div>${en('¿Qué número es?')}${a.slice(2,4).map(n=>`<div class="rw">${parts(n).join(' + ')} = ${bx(n)}</div>`).join('')}<div class="rw">${[...String(a[4])].map((d,i)=>d+P[i]).join(' ')} = ${bx(a[4])}</div></div></div>`}},
+  return `<div class="cols" style="justify-content:space-between;padding-right:4mm"><div>${en('Descompón.')}${a.slice(0,2).map(n=>`<div class="rw"><b class="nb">${n}</b> = ${parts(n).map(p=>bx(p,'lg')).join(' + ')}</div>`).join('')}</div>`+
+  `<div>${en('¿Qué número es?')}${a.slice(2,4).map(n=>`<div class="rw">${parts(n).join(' + ')} = ${bx(n,'lg')}</div>`).join('')}<div class="rw">${[...String(a[4])].map((d,i)=>d+P[i]).join(' ')} = ${bx(a[4],'lg')}</div></div></div>`}},
 serie:{n:'Series numéricas',g(c){const st=shuf(c.max===99?[2,3,5,10,-2,-5,-10]:[2,5,10,100,-10,-100,3,-2]).slice(0,2);
   return en('Completa las series.')+st.map((s,k)=>{const L=8,a=s>0?R(0,c.max-(L-1)*s):R(-(L-1)*s,c.max),bl=new Set(shuf([2,3,4,5,6,7]).slice(0,4));
     const r=k===0?`<span class="rule">${s>0?'+':'−'}${Math.abs(s)}</span>`:`<span class="sm9">¿De cuánto en cuánto?</span>${bx((s>0?'+':'−')+Math.abs(s),'sm')}`;
-    return `<div class="sr" style="margin-top:1mm">${Array.from({length:L},(_,i)=>{const v=a+i*s;return `<span class="sc">${bl.has(i)?z(v):v}</span>`}).join('')}${r}</div>`}).join('')}},
-cmp:{n:'Comparar, anterior y posterior',g(c){const ps=[];for(let i=0;i<4;i++){const a=nn(c);let b;const t=R(0,3);
+    return `<div class="sr" style="margin-top:${k===0?1:5}mm">${Array.from({length:L},(_,i)=>{const v=a+i*s;return `<span class="sc">${bl.has(i)?z(v):v}</span>`}).join('')}${r}</div>`}).join('')}},
+cmp:{n:'Comparar, anterior y posterior',g(c){const ps=[];for(let i=0;i<6;i++){const a=nn(c);let b;const t=R(0,3);
     if(t===0)b=a;else if(t===1){const s=String(a);b=+(s.slice(0,-2)+s.slice(-1)+s.slice(-2,-1));if(b<10)b=a+1}else b=Math.max(10,Math.min(c.max,a+pick([-1,1])*R(1,c.max===99?9:90)));ps.push([a,b])}
   const sg=(a,b)=>a<b?'&lt;':a>b?'&gt;':'=';const an=uniq(()=>R(11,c.max-1),3);
-  return `<div class="cols"><div>${en('Escribe &lt;, &gt; o =.')}<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:6mm">${ps.map(([a,b])=>`<div class="rw">${a}<span class="cir">${z(sg(a,b))}</span>${b}</div>`).join('')}</div></div>`+
-  `<div>${en('Anterior y posterior.')}${an.slice(0,2).map(n=>`<div class="rw">${bx(n-1)} <b>${n}</b> ${bx(n+1)}</div>`).join('')}</div></div>`}},
+  return `<div class="cols" style="justify-content:space-around"><div>${en('Escribe &lt;, &gt; o =.')}<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:14mm">${ps.map(([a,b])=>`<div class="rw">${a}<span class="cir">${z(sg(a,b))}</span>${b}</div>`).join('')}</div></div>`+
+  `<div>${en('Anterior y posterior.')}<div>${an.map(n=>`<div class="rw">${bx(n-1)} <b>${n}</b> ${bx(n+1)}</div>`).join('')}</div></div></div>`}},
 redondeo:{n:'Redondeo (montaña)',g(c){const ns=uniq(()=>{const n=c.max===99?R(11,94):R(101,994);return n%10?n:n+3},2);
   return en('Redondea a la decena más cercana. Escribe en la montaña la decena anterior y la posterior.')+`<div class="mts">${ns.map(mountain).join('')}</div>`}},
-parimpar:{n:'Pares e impares',g(c){const ns=uniq(()=>R(10,c.max===99?99:199),14);
-  return en('Rodea los números pares.')+`<div style="display:grid;grid-template-columns:repeat(7,auto);justify-content:start">${ns.map(n=>ch(n,n%2===0)).join('')}</div>`+
-  `<div class="rw">Escribe tres números impares: ${ln(null,18)} ${ln(null,18)} ${ln(null,18)}</div>`}},
-dobmit:{n:'Dobles y mitades',g(c){const d=uniq(()=>R(3,c.max===99?25:50),5),h=uniq(()=>2*R(3,c.max===99?30:60),5);
-  const tb=(lab,a,f)=>`<table class="tv"><tr><th class="w">número</th>${a.map(n=>`<td>${n}</td>`).join('')}</tr><tr><th class="w">${lab}</th>${a.map(n=>`<td>${z(f(n))}</td>`).join('')}</tr></table>`;
-  return en('Escribe el doble y la mitad.')+`<div class="cols" style="justify-content:space-between">${tb('doble',d,n=>2*n)}${tb('mitad',h,n=>n/2)}</div>`}},
+parimpar:{n:'Pares e impares',g(c){const ns=uniq(()=>R(10,c.max===99?99:199),15);
+  return `<div class="cols" style="justify-content:space-around"><div>${en('Colorea los números pares.')}<div style="display:grid;grid-template-columns:repeat(5,auto);column-gap:4mm;row-gap:1mm;justify-content:start">${ns.map(n=>ch(n,n%2===0)).join('')}</div></div>`+
+  `<div>${en('Escribe tres números impares.')}<div class="rw" style="gap:4mm">${ln(null,18)} ${ln(null,18)} ${ln(null,18)}</div>${en('Escribe tres números pares.')}<div class="rw" style="gap:4mm">${ln(null,18)} ${ln(null,18)} ${ln(null,18)}</div></div></div>`}},
+dobmit:{n:'Dobles, mitades o triples',g(){const tri=opt('dm')==='t',red=opt('dn')==='red',rg=(a,b,s)=>Array.from({length:Math.floor((b-a)/s)+1},(_,i)=>a+i*s);
+  const PD=red?[...rg(10,90,10),100,200,300,400]:rg(11,99,1),PM=red?[...rg(20,200,10),400,600,800]:rg(12,98,2),PT=red?[10,20,30,100,200,300]:rg(11,33,1);
+  const d=uniq(()=>pick(PD),5),h=uniq(()=>pick(tri?PT:PM),5);
+  const tb=(lab,a,f,k)=>`<table class="tv dm"><tr><th class="w">número</th>${a.map(n=>`<td contenteditable="true" spellcheck="false" data-f="${k}">${n}</td>`).join('')}</tr><tr><th class="w">${lab}</th>${a.map(n=>`<td>${z(f(n))}</td>`).join('')}</tr></table>`;
+  return en(tri?'Escribe el doble y el triple.':'Escribe el doble y la mitad.')+`<div class="cols" style="justify-content:space-around;align-items:center">${tb('doble',d,n=>2*n,'d')}${tri?tb('triple',h,n=>3*n,'t'):tb('mitad',h,n=>n/2,'m')}</div>`}},
 tablas:{n:'Tablas de multiplicar',g(c){const n=pick(c.tab.length?c.tab:[2]),ks=uniq(()=>R(1,10),6),k2=R(3,5);
   return en(`Tabla del ${n}.`)+`<div style="display:grid;grid-template-columns:repeat(3,1fr);column-gap:4mm">${ks.map(k=>`<div class="rw">${n} × ${k} = ${bx(n*k)}</div>`).join('')}</div>`+
   `<div class="rw">${Array(k2).fill(n).join(' + ')} = ${n} × ${bx(k2,'sm')} = ${bx(n*k2)}</div>`}},
@@ -494,21 +525,21 @@ cal:{n:'Calendario',g(){const opts=[[2026,8],[2026,9],[2026,10],[2026,11],[2027,
   `<div style="flex:1">${en('Mira el calendario y contesta.')}<div class="rw sm9">¿Qué día de la semana es el ${q}? ${ln(WD[wd],34)}</div><div class="rw sm9">¿Cuántos ${WDP[w2]} tiene ${MES[m]}? ${ln(cnt,18)}</div><div class="rw sm9">Una semana después del ${q3} es el día ${ln(q3+7,18)}</div></div></div>`}},
 dinero:{n:'Dinero',g(c){const lim=c.max===99?95:180,grp=()=>{for(;;){const k=R(3,5),it=Array.from({length:k},()=>pick(c.max===99?[1,2,5,10,20]:[1,2,5,10,20,50])).sort((a,b)=>b-a),t=it.reduce((a,b)=>a+b,0);if(t<=lim)return[it,t]}};
   const g=[grp(),grp()],d=R(13,48);
-  return `<div class="cols"><div>${en('¿Cuánto dinero hay?')}${g.map(([it,t])=>`<div class="rw"><div class="coins">${it.map(money).join('')}</div>= ${ln(t,16)} €</div>`).join('')}</div>`+
-  `<div style="flex:1;align-self:stretch">${en(`Dibuja ${d} € con billetes y monedas.`)}</div></div>`}},
+  return `<div class="cols" style="align-items:stretch"><div style="justify-content:space-around">${en('¿Cuánto dinero hay?')}${g.map(([it,t])=>`<div class="rw" style="gap:3mm"><div class="coins" style="gap:2mm">${it.map(money).join('')}</div>= ${ln(t,16)} €</div>`).join('')}</div>`+
+  `<div style="flex:1">${en(`Dibuja ${d} € con billetes y monedas.`)}<div style="flex:1;min-height:18mm;border:.3mm solid #8d8577;border-radius:2mm"></div></div></div>`}},
 medida:{n:'Medida: longitud, masa y capacidad',g(){const Ls=uniq(()=>R(3,7),2);const OB={l:['una botella de agua','una bañera llena','un cubo de agua','una jarra de zumo'],kg:['una sandía','un saco de patatas','un perro grande','una maleta'],m:['el pasillo del cole','una cuerda de saltar','la altura de una puerta','una piscina'],cm:['un lápiz','una goma','un libro','una cuchara']};
   const ks=shuf(Object.keys(OB)).slice(0,3);
   return `<div class="cols"><div>${en('Mide con tu regla.')}${Ls.map(L=>`<div class="rw">${SV(`0 0 ${L*10} 6`,L*10,6,`<line x1="0" y1="3" x2="${L*10}" y2="3" stroke="${INK}" stroke-width=".5"/><line x1=".25" y1="1" x2=".25" y2="5" stroke="${INK}" stroke-width=".5"/><line x1="${L*10-.25}" y1="1" x2="${L*10-.25}" y2="5" stroke="${INK}" stroke-width=".5"/>`)} ${ln(L,12)} cm</div>`).join('')}</div>`+
   `<div style="flex:1">${en('¿Qué unidad usarías? Rodéala.')}${ks.map(k=>`<div class="rw" style="justify-content:space-between"><span class="sm9">${pick(OB[k])}</span><span>${['l','kg','m','cm'].map(u=>ch(u,u===k)).join('')}</span></div>`).join('')}</div></div>`}},
-geo:{n:'Geometría: figuras',g(){const F=shuf([['triángulo',3],['cuadrado',4,'sq'],['rectángulo',4,'rect'],['pentágono',5],['hexágono',6]]).slice(0,3),dw=pick(['un triángulo','un cuadrado','un rectángulo']);
-  let dots='';for(let y=0;y<4;y++)for(let x=0;x<7;x++)dots+=`<circle cx="${5+x*10}" cy="${5+y*10}" r="1.1" fill="${INK}"/>`;
-  return `<div class="cols"><div>${en('Cuenta los lados y los vértices.')}<div style="display:flex;gap:4mm">${F.map(([n,k,t])=>`<div style="display:flex;flex-direction:column;align-items:center;gap:.8mm">${poly(k,t)}<span style="font-size:9.5pt">lados ${bx(k,'sm')}</span><span style="font-size:9.5pt">vértices ${bx(k,'sm')}</span></div>`).join('')}</div></div>`+
-  `<div>${en(`Dibuja ${dw}.`)}${SV('0 0 70 40',56,32,dots)}</div></div>`}},
+geo:{n:'Geometría: figuras',g(){const F=shuf([['triángulo',3],['cuadrado',4,'sq'],['rectángulo',4,'rect'],['pentágono',5],['hexágono',6]]).slice(0,2),dw=pick(['un triángulo','un cuadrado','un rectángulo']);
+  let dots='';for(let y=0;y<4;y++)for(let x=0;x<7;x++)dots+=`<circle cx="${5+x*10}" cy="${5+y*10}" r="1.1" fill="#a39b8e"/>`;
+  return `<div class="cols" style="justify-content:space-between"><div>${en('Cuenta los lados y los vértices.')}<div style="display:flex;gap:9mm">${F.map(([n,k,t])=>`<div style="display:flex;align-items:center;gap:3mm">${poly(k,t,25)}<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2mm;font-size:11pt"><span>lados ${bx(k)}</span><span>vértices ${bx(k)}</span></div></div>`).join('')}</div></div>`+
+  `<div>${en(`Dibuja ${dw}.`)}${SV('0 0 70 40',60,34,dots)}</div></div>`}},
 coord:{n:'Coordenadas en cuadrícula',g(){const S=shuf([['★','la estrella'],['▲','el triángulo'],['■','el cuadrado'],['●','el círculo'],['♥','el corazón']]),cols='abcde';
   const cells=shuf([...Array(25).keys()]),pos=cells.slice(0,4),nm=i=>cols[i%5]+(5-Math.floor(i/5));
   let t='';for(let r=0;r<5;r++){t+=`<tr><th>${5-r}</th>`;for(let k=0;k<5;k++){const i=r*5+k,j=pos.slice(0,3).indexOf(i);t+=`<td>${j>=0?S[j][0]:i===pos[3]?z(S[3][0]):''}</td>`}t+='</tr>'}
   t+='<tr><th></th>'+[...cols].map(x=>`<th>${x}</th>`).join('')+'</tr>';
-  return `<div class="cols"><table class="cg" style="margin-top:-1mm">${t}</table><div style="flex:1">${en('Mira la cuadrícula y contesta.')}${[0,1].map(j=>`<div class="rw sm9">¿Dónde está ${S[j][1]} ${S[j][0]}? ${ln(nm(pos[j]),18)}</div>`).join('')}<div class="rw sm9">Dibuja ${S[3][1].replace(/^el /,'un ').replace(/^la /,'una ')} ${S[3][0]} en <b>${nm(pos[3])}</b>.</div></div></div>`}},
+  return `<div class="cols" style="justify-content:space-around;align-items:stretch"><table class="cg" style="margin-top:-1mm;align-self:center">${t}</table><div style="flex:0 1 115mm;justify-content:space-around">${en('Mira la cuadrícula y contesta.')}${[0,1].map(j=>`<div class="rw" style="gap:3mm">¿Dónde está ${S[j][1]} ${S[j][0]}? ${ln(nm(pos[j]),24)}</div>`).join('')}<div class="rw" style="gap:3mm">Dibuja ${S[3][1].replace(/^el /,'un ').replace(/^la /,'una ')} ${S[3][0]} en <b>${nm(pos[3])}</b>.</div></div></div>`}},
 camino:{n:'Recorridos con flechas',g(){const C=9,Rw=4,A={'→':[1,0],'←':[-1,0],'↑':[0,-1],'↓':[0,1]};let mv,path;
   for(;;){let x=R(0,C-1),y=R(0,Rw-1);path=[[x,y]];mv=[];let ok=true;const seen=new Set([x+','+y]);
     for(let i=0;i<8;i++){const cand=Object.keys(A).filter(k=>{const[nx,ny]=[x+A[k][0],y+A[k][1]];return nx>=0&&ny>=0&&nx<C&&ny<Rw&&!seen.has(nx+','+ny)});if(!cand.length){ok=false;break}const k=pick(cand);x+=A[k][0];y+=A[k][1];seen.add(x+','+y);path.push([x,y]);mv.push(k)}if(ok)break}
@@ -522,12 +553,14 @@ prob:{n:'Probabilidad: seguro, posible, imposible',g(){const cs=shuf(Object.keys
   const balls=shuf([...Array(na).fill(a),...Array(nb).fill(b)]);let s=`<path d="M6 10 Q4 38 10 40 L60 40 Q66 38 64 10 Z" fill="#f1ede4" stroke="${INK}" stroke-width="1"/><path d="M6 10 Q35 4 64 10" fill="none" stroke="${INK}" stroke-width="1"/>`;
   balls.forEach((k,i)=>{const x=14+(i%5)*10.5,y=20+Math.floor(i/5)*11;s+=`<circle cx="${x}" cy="${y}" r="4.6" fill="${COL[k]}" stroke="${INK}" stroke-width=".5"/><text x="${x}" y="${y+2}" font-size="5.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="Andika,sans-serif">${CL[k]}</text>`});
   const st=shuf([[`Sacar una bola ${a}.`,'posible'],[`Sacar una bola ${no}.`,'imposible'],[`Sacar una bola ${a} o ${b}.`,'seguro']]);
-  return `<div class="cols"><div>${en('Sacamos una bola sin mirar.')}${SV('0 0 70 44',48,30,s)}</div><div style="flex:1;gap:.5mm">${st.map(([t,k])=>`<div class="rw" style="justify-content:space-between;min-height:9.5mm"><span class="sm9">${t}</span><span>${['seguro','posible','imposible'].map(o=>ch(o,o===k)).join('')}</span></div>`).join('')}</div></div>`}},
-ordinales:{n:'Números ordinales',g(){const p=shuf([2,3,4,5,6,7,8,9,10]).slice(0,3).sort((a,b)=>a-b),cl=shuf(['roja','azul','verde']),w=uniq(()=>R(1,10),2);
+  return `<div class="cols" style="gap:5mm;align-items:stretch"><div style="justify-content:space-between">${en('Sacamos una bola sin mirar.')}${SV('0 0 70 44',46,29,s)}</div><div style="flex:1;justify-content:space-evenly">${st.map(([t,k])=>`<div class="rw" style="justify-content:space-between;min-height:11mm;font-size:12.5pt"><span>${t}</span><span>${['seguro','posible','imposible'].map(o=>ch(o,o===k).replace('class="ch','style="padding:.8mm 2mm;margin:0 0 0 1.2mm" class="ch')).join('')}</span></div>`).join('')}</div></div>`}},
+ordinales:{n:'Números ordinales',g(){const [oa,ob]=ordR(),rgn=Array.from({length:ob-oa+1},(_,i)=>oa+i),pp=rgn.filter(n=>n>1),p=shuf((pp.length>=3?pp:rgn).slice()).slice(0,3).sort((a,b)=>a-b),cl=shuf(['roja','azul','verde']),w=shuf(rgn.slice()).slice(0,2);
+  const N=Math.max(10,ob),big=N<=12,rows=big?1:Math.ceil(N/15),per=Math.ceil(N/rows),cs=big?12.5:9;let cir='';
+  for(let r=0;r<rows;r++){cir+=`<div class="rw" style="gap:${big?3:1.5}mm;justify-content:center;min-height:${cs+1}mm"><b style="font-size:15pt${r?';visibility:hidden':''}">→</b>`;for(let i=r*per;i<Math.min(N,(r+1)*per);i++){const j=p.indexOf(i+1);cir+=`<span class="cir" style="margin:0;width:${cs}mm;height:${cs}mm;font-size:${big?15:12}pt;border-width:.35mm">${j>=0?z(CL[cl[j]]):''}</span>`}cir+='</div>'}
   const nm={roja:'rojo',azul:'azul',verde:'verde'};
   return en(`Empieza por la izquierda. Colorea el ${p[0]}.º de ${nm[cl[0]]}, el ${p[1]}.º de ${nm[cl[1]]} y el ${p[2]}.º de ${nm[cl[2]]}.`)+
-  `<div class="rw" style="gap:2.5mm;justify-content:center"><b>→</b>${Array.from({length:10},(_,i)=>{const j=p.indexOf(i+1);return `<span class="cir" style="margin:0">${j>=0?z(CL[cl[j]]):''}</span>`}).join('')}</div>`+
-  `<div class="rw" style="gap:4mm">${w.map(k=>`<b class="nb">${k}.º</b>${pauta(66,ORD[k])}`).join('')}</div>`}},
+  `<div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><div>${cir}</div>`+
+  `<div class="rw" style="gap:4mm;justify-content:space-around">${w.map(k=>`<span style="display:flex;align-items:center;gap:3mm"><b class="nb">${k}.º</b>${pauta(66,ORD[k])}</span>`).join('')}</div></div>`}},
 libre:{n:'Tarea libre (la escribes tú)',g(){return en('')+'<div class="lnb"></div>'.repeat(3)}}
 };
 function genProb(c,ty){const [o,g]=pick(COS),[n1,n2]=shuf(NOM.slice()).slice(0,2),q=g==='f'?'Cuántas':'Cuántos',M=c.max===99?99:600,t=pick(ty==='suma'?['juntar','añadir']:ty==='resta'?['quitar','comparar']:['juntar','añadir','quitar','comparar']);let a,b,r,op,txt;
@@ -538,33 +571,35 @@ function genProb(c,ty){const [o,g]=pick(COS),[n1,n2]=shuf(NOM.slice()).slice(0,2
   if(t==='quitar'){txt=`${n1} tenía ${a} ${o} y le da ${b} a ${n2}. ¿${q} ${o} le quedan?`;ans=`Le quedan ${r} ${o}.`}
   if(t==='comparar'){txt=`${n1} tiene ${a} ${o} y ${n2} tiene ${b}. ¿${q} ${o} más tiene ${n1} que ${n2}?`;ans=`${n1} tiene ${r} ${o} más que ${n2}.`}
   const sq='<div class="cq" style="--q:6mm">'+'<div class="c"></div>'.repeat(16)+'</div>';
-  return en(txt)+`<div class="cols" style="gap:5mm"><div style="width:40mm"><b class="sm9">Datos</b><div class="lnb" style="height:8mm"></div><div class="lnb" style="height:8mm"></div></div><div style="align-items:center"><b class="sm9">Operación</b>${sq}<div style="font-size:9.5pt">${z(`${a} ${op} ${b} = ${r}`)}</div></div><div style="flex:1;gap:1.6mm"><b class="sm9">Solución</b>${pauta(96,ans)}${pauta(96)}</div></div>`}
+  return en(txt)+`<div class="cols pb" data-op="${op}" data-ans="${ans.replace(String(r),'{r}')}" style="gap:5mm"><div style="flex:1"><b class="sm9">Datos</b>${'<div class="lnb" style="height:8.5mm"></div>'.repeat(3)}</div><div style="align-items:center"><b class="sm9">Operación</b>${sq}<div style="font-size:9.5pt"><span class="z pop">${a} ${op} ${b} = ${r}</span></div></div><div style="width:70mm;flex:none"><b class="sm9">Solución</b><div class="lnb" style="height:8.5mm;display:flex;align-items:flex-end;font-size:9pt;line-height:1.1;padding-bottom:.6mm"><span class="z pans">${ans}</span></div>${'<div class="lnb" style="height:8.5mm"></div>'.repeat(2)}</div></div>`}
 const PROB={problema:{n:'Problema de sumar o restar',g:c=>genProb(c,'mix')},psuma:{n:'Problema de sumar',g:c=>genProb(c,'suma')},presta:{n:'Problema de restar',g:c=>genProb(c,'resta')},libre:ACT.libre};
 function sudoku(){let g=[[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];const p=shuf([1,2,3,4]);g=g.map(r=>r.map(v=>p[v-1]));
   const ord=()=>{const b=shuf([[0,1],[2,3]]);return b.flatMap(x=>shuf(x.slice()))};const ro=ord(),co=ord();g=ro.map(r=>co.map(c=>g[r][c]));
   if(Math.random()<.5)g=g[0].map((_,c)=>g.map(r=>r[c]));return g}
 const RETO={
  sudoku:{n:'Sudoku 4 × 4',g(){const g=sudoku(),hide=new Set(shuf([...Array(16).keys()]).slice(0,7));
-  return `<div class="cols" style="align-items:center"><div style="flex:1">${en('Sudoku. En cada fila, en cada columna y en cada cuadrado grande van los números 1, 2, 3 y 4, sin repetir.')}</div>`+
-  `<table class="sdk">${g.map((r,y)=>`<tr>${r.map((v,x)=>`<td class="${x===1?'vr':''} ${y===1?'hr':''}">${hide.has(y*4+x)?z(v):v}</td>`).join('')}</tr>`).join('')}</table><div style="flex:.4"></div></div>`}},
+  return `<div class="cols" style="align-items:center;gap:6mm"><div style="flex:none;width:86mm">${en('Sudoku. En cada fila, en cada columna y en cada cuadrado grande van los números 1, 2, 3 y 4, sin repetir.')}</div>`+
+  `<div style="flex:1;align-items:center"><table class="sdk">${g.map((r,y)=>`<tr>${r.map((v,x)=>`<td class="${x===1?'vr':''} ${y===1?'hr':''}">${hide.has(y*4+x)?z(v):v}</td>`).join('')}</tr>`).join('')}</table></div></div>`}},
  piramide:{n:'Pirámide de sumas',g(c){const b=Array.from({length:4},()=>R(2,c.max===99?12:30)),r2=b.slice(1).map((x,i)=>x+b[i]),r3=r2.slice(1).map((x,i)=>x+r2[i]),r4=[r3[0]+r3[1]];
   const row=(a,k)=>`<div>${a.map(v=>`<span>${k===0?v:z(v)}</span>`).join('')}</div>`;
-  return `<div class="cols" style="align-items:center"><div style="flex:1">${en('Cada ladrillo es la suma de los dos de abajo. Completa la pirámide.')}</div><div class="py">${row(r4,3)}${row(r3,2)}${row(r2,1)}${row(b,0)}</div><div style="flex:.3"></div></div>`}},
+  return `<div class="cols" style="align-items:center;gap:6mm"><div style="flex:none;width:56mm">${en('Cada ladrillo es la suma de los dos de abajo. Completa la pirámide.')}</div><div style="flex:1;align-items:center"><div class="py">${row(r4,3)}${row(r3,2)}${row(r2,1)}${row(b,0)}</div></div></div>`}},
  balanza:{n:'¿Cuánto vale cada figura?',g(c){const S=shuf(['▲','●','■','★']).slice(0,3),M=c.max===99?9:20,v=uniq(()=>R(2,M),3);
-  return `<div class="cols" style="align-items:center"><div style="flex:1">${en('Cada figura vale siempre lo mismo. Descubre cuánto vale cada una.')}</div>`+
-  `<div style="font-size:14pt;gap:1.5mm"><div>${S[0]} + ${S[0]} = ${2*v[0]}</div><div>${S[0]} + ${S[1]} = ${v[0]+v[1]}</div><div>${S[1]} + ${S[2]} = ${v[1]+v[2]}</div></div>`+
-  `<div style="gap:1mm">${S.map((f,i)=>`<div class="rw" style="font-size:14pt;min-height:9mm">${f} = ${bx(v[i])}</div>`).join('')}</div></div>`}},
+  return `<div class="cols" style="align-items:center;gap:6mm"><div style="flex:none;width:56mm">${en('Cada figura vale siempre lo mismo. Descubre cuánto vale cada una.')}</div><div style="flex:1;flex-direction:row;justify-content:space-around;align-items:center">`+
+  `<div style="display:flex;flex-direction:column;gap:5mm;font-size:18pt;line-height:1.2;word-spacing:2.5mm"><div>${S[0]} + ${S[0]} = ${2*v[0]}</div><div>${S[0]} + ${S[1]} = ${v[0]+v[1]}</div><div>${S[1]} + ${S[2]} = ${v[1]+v[2]}</div></div>`+
+  `<div style="gap:1mm">${S.map((f,i)=>`<div class="rw" style="font-size:16pt;min-height:9.5mm">${f} = ${bx(v[i])}</div>`).join('')}</div></div></div>`}},
  libre:ACT.libre};
 const face=(k,c,lab)=>{const m=k===0?'M7 13 Q10 16.5 13 13':k===1?'M7 14 L13 14':'M7 15 Q10 11.5 13 15';
-  return `<div>${SV('0 0 20 20',13,13,`<circle cx="10" cy="10" r="9" fill="#fff" stroke="${c}" stroke-width="1.2"/><circle cx="7" cy="8" r="1.1" fill="${INK}"/><circle cx="13" cy="8" r="1.1" fill="${INK}"/><path d="${m}" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`)}<span>${lab}</span></div>`};
+  return `<div>${SV('0 0 20 20',9,9,`<circle cx="10" cy="10" r="9" fill="#fff" stroke="${c}" stroke-width="1.2"/><circle cx="7" cy="8" r="1.1" fill="${INK}"/><circle cx="13" cy="8" r="1.1" fill="${INK}"/><path d="${m}" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`)}<span>${lab}</span></div>`};
 const AUTO=()=>`<div><h3>¿Cómo me ha ido la semana?</h3><div class="faces">${face(0,'#2f9a5a','Muy bien')}${face(1,'#e39b00','Regular')}${face(2,'#e4572e','Me ha costado')}</div></div>`+
-  `<div><div class="sm9" style="font-weight:700">Lo que más me ha costado:</div><div class="lnb" style="height:12mm"></div></div>`;
+  `<div style="display:flex;align-items:flex-end;gap:2mm"><div class="sm9" style="font-weight:700;white-space:nowrap">Lo que más me ha costado:</div><div class="lnb" style="height:8mm;flex:1"></div></div>`;
 const MAPS=[ACT,ACT,ACT,PROB,RETO];
 
 const DEF=['letras','serie','horas','problema','sudoku'];
 let back=[];
-function genBack(i){const id=$('#ds'+i).value;back[i]={id,h:MAPS[i][id].g(X())}}
-function bRow(i){const [n,l,c,t]=DAYS[i];return `<div class="drow" style="--c:${c};--t:${t}" data-b="${i}"><div class="dl"><b>${l}</b><button class="rg" data-bb="${i}" aria-label="Cambiar la tarea del ${n.toLowerCase()}">↻</button></div><div class="bk">${back[i].h}</div></div>`}
+const NK={letras:2,valor:5,desc:5,serie:2,cmp:9,redondeo:2,parimpar:3,dobmit:10,tablas:7,horas:4,cal:3,dinero:3,medida:5,geo:3,coord:3,camino:1,estad:6,prob:3,ordinales:5};
+const ckB=k=>k>1?`<div class="ck${k>6?' mny':''}">${Array.from({length:k},(_,j)=>`<span>${j+1}</span>`).join('')}</div>`:'<div class="ck1"></div>';
+function genBack(i){const id=$('#ds'+i).value;back[i]={id,h:MAPS[i][id].g(X()),k:NK[id]||1}}
+function bRow(i){const [n,l,c,t]=DAYS[i];return `<div class="drow" style="--c:${c};--t:${t}" data-b="${i}"><div class="dl"><b>${l}</b><button class="rg" data-bb="${i}" aria-label="Cambiar la tarea del ${n.toLowerCase()}">↻</button>${ckB(back[i].k)}</div><div class="bk">${back[i].h}</div></div>`}
 function renderBack(){$('#bgrid').innerHTML=back.map((_,i)=>bRow(i)).join('');applySvg($('#bsheet'),$('#c-sol').checked);fit()}
 function newBack(){for(let i=0;i<5;i++)genBack(i);renderBack()}
 function applySvg(sh,on){sh.querySelectorAll('svg .zs').forEach(e=>e.setAttribute('visibility',on?'visible':'hidden'))}
@@ -575,16 +610,18 @@ function buildUI(){
   $('#days').innerHTML=DAYS.map((d,i)=>`<div class="day" style="--c:${d[2]}"><b><i></i>${d[0]}${i===3?' · problema':i===4?' · reto':''}</b><select id="ds${i}" aria-label="Tarea del ${d[0].toLowerCase()}">${op(MAPS[i])}</select><button class="ib" data-bb="${i}" aria-label="Otra versión de la tarea del ${d[0].toLowerCase()}">↻</button></div>`).join('')+
   `<p class="hint" style="margin:0">Abajo va siempre la autoevaluación de la semana, con tres caritas.</p>`;
   DEF.forEach((k,i)=>$('#ds'+i).value=k);
+  const oo=Array.from({length:30},(_,i)=>`<option value="${i+1}">${i+1}.º</option>`).join('');$('#o-a').innerHTML=oo;$('#o-b').innerHTML=oo;$('#o-a').value='1';$('#o-b').value='10';
   $('#tabs').innerHTML=[2,3,4,5,6,7,8,9,10].map(n=>`<label><input type="checkbox" name="tab" value="${n}"${[2,5,10].includes(n)?' checked':''}><span>${n}</span></label>`).join('');
   $('#auto').innerHTML=AUTO();
 }
 function fit(){document.querySelectorAll('.fit').forEach(f=>{const s=f.querySelector('.sheet');if(s.classList.contains('cap'))return;
   s.style.transform='none';const k=Math.min(1,f.clientWidth/s.offsetWidth);s.style.transform=`scale(${k})`;f.style.height=(s.offsetHeight*k)+'px'})}
-function save(){try{const o=cfg();o.bmax=opt('bmax');o.days=[0,1,2,3,4].map(i=>$('#ds'+i).value);o.tab=X().tab;
+function save(){try{const o=cfg();o.bmax=opt('bmax');o.dm=opt('dm');o.dn=opt('dn');o.days=[0,1,2,3,4].map(i=>$('#ds'+i).value);o.tab=X().tab;o.oa=$('#o-a').value;o.ob=$('#o-b').value;
   ['grid','solpdf','back'].forEach(k=>o[k]=$('#c-'+k).checked);localStorage.setItem('fcs-opts4',JSON.stringify(o))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem('fcs-opts4')||localStorage.getItem('fcs-opts3')||localStorage.getItem('fcs-opts2')||'null');if(!o)return;
-  [...NAMES,'bmax'].forEach(n=>{const el=document.querySelector(`input[name=${n}][value="${o[n]}"]`);if(el)el.checked=true});
+  [...NAMES,'bmax','dm','dn'].forEach(n=>{const el=document.querySelector(`input[name=${n}][value="${o[n]}"]`);if(el)el.checked=true});
   if(o.days)o.days.slice(0,5).forEach((v,i)=>{const s=$('#ds'+i);if(s&&[...s.options].some(x=>x.value===v))s.value=v});
+  if(o.oa)$('#o-a').value=o.oa;if(o.ob)$('#o-b').value=o.ob;
   if(o.tab)document.querySelectorAll('input[name=tab]').forEach(e=>e.checked=o.tab.includes(+e.value));
   ['grid','solpdf','back'].forEach(k=>{if(k in o)$('#c-'+k).checked=o[k]!==false})}catch(e){}}
 
@@ -622,10 +659,15 @@ buildUI();load();
 $('#sheet').classList.toggle('no-grid',!$('#c-grid').checked);
 document.querySelectorAll('.seg input[name=sd],.seg input[name=sc],.seg input[name=sn],.seg input[name=rd],.seg input[name=rc],.seg input[name=rep]').forEach(el=>el.addEventListener('change',()=>{save();newWeek()}));
 document.querySelectorAll('input[name=bmax],input[name=tab]').forEach(el=>el.addEventListener('change',()=>{save();newBack()}));
+document.querySelectorAll('input[name=dm],input[name=dn]').forEach(el=>el.addEventListener('change',()=>{save();[0,1,2].forEach(i=>{if(back[i]&&back[i].id==='dobmit')genBack(i)});renderBack()}));
+['#o-a','#o-b'].forEach(s=>$(s).addEventListener('change',()=>{save();[0,1,2].forEach(i=>{if(back[i]&&back[i].id==='ordinales')genBack(i)});renderBack()}));
 for(let i=0;i<5;i++)$('#ds'+i).addEventListener('change',()=>{save();genBack(i);renderBack()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bb]');if(b){genBack(+b.dataset.bb);renderBack();return}
   const d=e.target.closest('.rg[data-d]');if(d){const i=+d.dataset.d;week[i]=makeDay(allUsed(i));render()}});
-$('#bgrid').addEventListener('input',e=>{const r=e.target.closest('[data-b]');if(!r)return;back[+r.dataset.b].h=r.querySelector('.bk').innerHTML});
+$('#bgrid').addEventListener('input',e=>{const r=e.target.closest('[data-b]');if(!r)return;const td=e.target.closest&&e.target.closest('td[data-f]');
+  if(td){const n=parseInt(td.textContent.replace(/\D/g,''),10),f=td.dataset.f,v=isNaN(n)?'':f==='d'?2*n:f==='t'?3*n:String(n/2).replace('.',',');td.closest('table').rows[1].cells[td.cellIndex].innerHTML=z(v)}
+  const pb=r.querySelector('.pb');if(pb&&e.target.closest('.en')){const ns=(e.target.textContent.match(/\d+/g)||[]).map(Number);if(ns.length>=2){let[a,b]=ns;const op=pb.dataset.op;if(op==='−'&&a<b)[a,b]=[b,a];const v=op==='+'?a+b:a-b;pb.querySelector('.pop').textContent=`${a} ${op} ${b} = ${v}`;pb.querySelector('.pans').textContent=pb.dataset.ans.replace('{r}',v)}}
+  back[+r.dataset.b].h=r.querySelector('.bk').innerHTML});
 $('#i-week').addEventListener('input',e=>document.querySelectorAll('.wk').forEach(u=>u.textContent=e.target.value));
 $('#b-new').addEventListener('click',()=>{newWeek();newBack()});
 $('#b-pdf').addEventListener('click',makePdf);
